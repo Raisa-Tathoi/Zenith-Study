@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Zenith &middot; Cambridge O Level Biology</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap">
+
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/quiz.css">
+</head>
+<body>
+
+  <div id="welcome-overlay" class="welcome-overlay" hidden>
+    <form class="welcome-card" id="welcomeForm" novalidate>
+      <span class="eyebrow">Cambridge O Level &middot; Biology 5090</span>
+      <h1 class="welcome-title">Zenith</h1>
+      <p class="welcome-subtitle">Enter your name to begin your study session.</p>
+      <div class="input-group">
+        <label for="nameInput">Your Name</label>
+        <input type="text" id="nameInput" placeholder="e.g. Alex Chen" maxlength="40" autocomplete="off">
+      </div>
+      <button type="submit" class="btn-primary">Enter Portal</button>
+      <p class="input-note" id="welcomeError"></p>
+    </form>
+  </div>
+
+  <div class="topbar">
+    <span class="greeting" id="greeting"></span>
+    <span class="storage-tag">
+      <span class="storage-dot"></span> Saved locally on this device
+    </span>
+  </div>
+
+  <header class="app-header">
+    <span class="eyebrow">Cambridge O Level &middot; Biology 5090</span>
+    <h1 class="app-title">Zenith</h1>
+    <p class="subtitle">Mastery by Design</p>
+  </header>
+
+  <div class="divider-line"></div>
+
+  <section id="hub-view" class="view-section active">
+    <div id="resumeBanner" class="resume-banner" hidden></div>
+    <div class="menu-grid">
+      <article class="hub-card" data-nav="video-view">
+        <span class="kicker">01 &middot; Lecture</span>
+        <h2>Video Module</h2>
+        <p>Advanced concepts and tutorial walkthroughs</p>
+      </article>
+      <article class="hub-card" data-nav="chapters-view">
+        <span class="kicker">02 &middot; Assessment</span>
+        <h2>Question Bank</h2>
+        <p>19 chapters &middot; Four tiers of mastery</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="video-view" class="view-section">
+    <button class="back-btn" data-nav="hub-view">&larr; Hub</button>
+    <div class="panel">
+      <h2 class="panel-title">Advanced Biology Lecture</h2>
+      <div class="video-frame">
+        <div class="video-ratio">
+          <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0&modestbranding=1"
+                  allowfullscreen title="Lecture video"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="chapters-view" class="view-section">
+    <button class="back-btn" data-nav="hub-view">&larr; Hub</button>
+    <div class="toggle-bar">
+      <button class="progress-btn" data-nav="progress-view">View Progress</button>
+      <div class="xp-tag">Total XP: <span id="xpTotal">0</span></div>
+    </div>
+
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="chapters">All Chapters</button>
+      <button class="tab-btn" data-tab="bookmarks">Bookmarked</button>
+    </nav>
+
+    <div id="chaptersContent">
+      <h2 class="section-heading">Biology Chapters</h2>
+      <p class="section-hint">Select a chapter to begin assessment</p>
+      <div class="chapter-grid" id="chapterGrid"></div>
+    </div>
+
+    <div id="bookmarksContent" hidden>
+      <h2 class="section-heading">Bookmarked Questions</h2>
+      <p class="section-hint">Questions you have saved for later review</p>
+      <div id="bookmarksList"></div>
+    </div>
+  </section>
+
+  <section id="levels-view" class="view-section">
+    <button class="back-btn" data-nav="chapters-view">&larr; Chapters</button>
+    <h2 id="chapterTitle" class="section-heading"></h2>
+    <p class="section-hint">Select a tier</p>
+    <div class="level-grid" id="levelGrid"></div>
+  </section>
+
+  <section id="quiz-play-view" class="view-section">
+    <button class="back-btn" data-nav="levels-view">&larr; Back</button>
+    <div class="panel" id="quizPanel"></div>
+  </section>
+
+  <section id="progress-view" class="view-section">
+    <button class="back-btn" data-nav="chapters-view">&larr; Chapters</button>
+    <div class="panel">
+      <h2 class="panel-title">Progress Overview</h2>
+      <div class="progress-bars" id="progressBars"></div>
+    </div>
+  </section>
+
+  <script type="module" src="/scripts/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,409 @@
+/* Chapter & level cards */
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.chapter-card {
+  background: var(--glass-strong);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  padding: 1.5rem 1.4rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  border-left: 3px solid transparent;
+}
+
+.chapter-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+  border-left-color: var(--sage-green);
+}
+
+.chapter-card h4 {
+  font-size: 1.02rem;
+  margin-bottom: 0.2rem;
+}
+
+.chapter-card .chapter-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--sage-green);
+  font-weight: 500;
+}
+
+.chapter-card .card-meta {
+  font-size: 0.68rem;
+  color: var(--sage-green);
+  margin-top: 0.3rem;
+}
+
+.mini-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.mini-bar-track {
+  flex: 1;
+  height: 5px;
+  background: rgba(0, 0, 0, 0.04);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.mini-bar-fill {
+  height: 100%;
+  background: var(--progress);
+  border-radius: 5px;
+  transition: width 0.5s ease;
+}
+
+.mini-bar-percent {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  color: var(--tea-leaves);
+  font-weight: 500;
+  width: 34px;
+  text-align: right;
+}
+
+.level-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.level-card {
+  background: var(--glass-strong);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  padding: 1.6rem 1.4rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  border-left: 4px solid transparent;
+}
+
+.level-card.locked {
+  opacity: 0.35;
+  pointer-events: none;
+  border-left-color: #e0e0e0;
+}
+
+.level-card.bronze { border-left-color: var(--bronze); }
+.level-card.silver { border-left-color: var(--silver); }
+.level-card.gold { border-left-color: var(--gold); }
+.level-card.platinum { border-left-color: var(--platinum); }
+
+.level-card:hover:not(.locked) {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.level-badge {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 4px;
+  font-size: 0.6rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.7rem;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.badge-bronze { background: #f5ede2; color: #7D5E44; }
+.badge-silver { background: #edf0f4; color: #4A5568; }
+.badge-gold { background: #faf5e6; color: #7D6528; }
+.badge-platinum { background: #eef2f8; color: #3D4F64; }
+
+.level-card .card-meta {
+  font-size: 0.76rem;
+  color: var(--sage-green);
+}
+
+/* Progress overview */
+.progress-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.progress-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.progress-label {
+  width: 220px;
+  font-weight: 500;
+  font-size: 0.84rem;
+  color: var(--tea-leaves);
+}
+
+.bar-track {
+  flex: 1;
+  height: 8px;
+  background: rgba(0, 0, 0, 0.04);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--progress);
+  border-radius: 8px;
+  transition: width 0.6s ease;
+}
+
+.progress-percent {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--tea-leaves);
+  width: 42px;
+  text-align: right;
+}
+
+/* Quiz */
+.quiz-area {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.quiz-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.quiz-info .level-name {
+  color: var(--sage-green);
+  font-weight: 500;
+  font-size: 0.84rem;
+}
+
+.quiz-info .question-counter {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  color: var(--tea-leaves);
+}
+
+.question-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.question-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--obsidian);
+  flex: 1;
+}
+
+.options-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.option-btn {
+  background: var(--glass-medium);
+  border: 1px solid var(--border-subtle);
+  padding: 1rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 400;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  color: var(--obsidian);
+}
+
+.option-btn:hover:not(:disabled) {
+  background: white;
+  border-color: var(--border-focus);
+  transform: translateX(3px);
+}
+
+.option-btn.correct {
+  border-color: var(--success);
+  background: #f2f8f4;
+}
+
+.option-btn.wrong {
+  border-color: var(--error);
+  background: #fbf2f2;
+}
+
+.option-btn:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.fill-sentence {
+  font-size: 1.1rem;
+  line-height: 2;
+}
+
+.fill-blank {
+  display: inline-block;
+  min-width: 90px;
+  border-bottom: 2px solid var(--obsidian);
+  margin: 0 6px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.word-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.8rem 0;
+}
+
+.word-chip {
+  background: white;
+  border: 1px solid var(--border-subtle);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 400;
+  font-size: 0.84rem;
+  transition: all 0.2s ease;
+  font-family: 'Inter', sans-serif;
+  user-select: none;
+}
+
+.word-chip:hover {
+  background: #f8f6f2;
+  border-color: var(--border-focus);
+}
+
+.word-chip.used {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.cam-textarea {
+  width: 100%;
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  border: 1px solid var(--border-subtle);
+  background: var(--glass-medium);
+  resize: vertical;
+  min-height: 120px;
+  color: var(--obsidian);
+  line-height: 1.6;
+}
+
+.cam-textarea:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  background: white;
+}
+
+.feedback-box {
+  background: #fafaf6;
+  border-left: 3px solid var(--gold);
+  padding: 1rem 1.2rem;
+  border-radius: 6px;
+  font-size: 0.86rem;
+  color: var(--tea-leaves);
+}
+
+.explanation-box {
+  background: #f9f8f4;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 1.2rem 1.4rem;
+}
+
+.explanation-box .exp-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--sage-green);
+  margin-bottom: 0.5rem;
+}
+
+.explanation-box .exp-text {
+  font-size: 0.88rem;
+  color: var(--tea-leaves);
+  line-height: 1.6;
+}
+
+/* Bookmarks list */
+.bookmark-item {
+  background: var(--glass-medium);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 0.6rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bookmark-item:hover {
+  background: white;
+  border-color: var(--border-focus);
+}
+
+.bookmark-item .bm-info {
+  font-size: 0.84rem;
+}
+
+.bookmark-item .bm-chapter {
+  font-size: 0.7rem;
+  color: var(--sage-green);
+  font-family: 'JetBrains Mono', monospace;
+  margin-top: 0.2rem;
+}
+
+.btn-remove-bookmark {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--error);
+  font-size: 1.1rem;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+
+.btn-remove-bookmark:hover {
+  opacity: 1;
+}
+
+.empty-state {
+  color: var(--sage-green);
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .chapter-grid { grid-template-columns: 1fr 1fr; }
+  .level-grid { grid-template-columns: 1fr 1fr; }
+  .menu-grid { grid-template-columns: 1fr; }
+  .progress-label { width: 140px; font-size: 0.76rem; }
+}
